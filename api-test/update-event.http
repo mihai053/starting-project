@@ -1,0 +1,9 @@
+PUT http://localhost:8080/events/1
+content-type: application/json
+
+{
+    "name": "Updated Test event",
+    "description": "A test event updated",
+    "location": "A test location updated",
+    "dateTime": "2026-01-01T15:30:00.000Z"
+}
