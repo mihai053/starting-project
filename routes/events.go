@@ -29,8 +29,8 @@ func createEvent(context *gin.Context){
 		return
 	}
 
-	event.ID = 1
-	event.UserID = 1
+	userId := context.GetInt64("userId")
+	event.UserID = userId
 
 	err = event.Save()
 
@@ -65,11 +65,17 @@ func updateEvent(context *gin.Context) {
 		return
 	}
 
-	_,err = models.GetEventById(eventId)
+	userId := context.GetInt64("userId")
+	event, err := models.GetEventById(eventId)
 
 	if err != nil {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not fetch event from the database."})
 		return 
+	}
+
+	if event.UserID != userId {
+		context.JSON(http.StatusUnauthorized, gin.H{"message": "Not authorized to update the event"})
+		return
 	}
 
 	var updatedEvent models.Event
